@@ -18,6 +18,7 @@ Indie developer building AI companion & agent products · Remote only
 - **记之前他会先问**：角色学到新的事，会先问你要不要留；你换了说法，新旧两句合成一条，等你确认。
 - **每天写你们的日记**：每天夜里，角色用自己的话把这一天写下来。
 - **记忆召回是否准确，有数据支撑**：自建记忆回归评测，假用户埋 20 个细节，答对 19 个；每一次模型调用都录下来，答错了能回放到出错的那一步。
+- **开放给外部工具的 MCP Server**：无状态 Streamable HTTP + JSON-RPC 手写实现，Cursor / Claude Code 可直接接入查询记忆，带独立可吊销哈希 Token 与三层限流。
 
 ## 其他作品
 
@@ -29,7 +30,7 @@ Indie developer building AI companion & agent products · Remote only
 - 前端：Vue 3 · Capacitor (iOS)
 - 后端：Node.js / Express · Python / Flask
 - 数据：PostgreSQL · SQLite · Qdrant
-- AI：RAG · 多模型编排
+- AI：RAG · 多模型编排 · MCP
 - 部署：Docker · Nginx · Codemagic
 
 ## 联系
