@@ -1,38 +1,42 @@
-# Hi, I'm Delanri 
+### Hi, I'm Delanri
 
 独立开发者 · AI 产品工程师 · 远程工作  
-Indie developer building AI companion & agent products · Remote only
+*Indie developer building AI companion & agent products · Remote only.*
 
-我把一个想法从产品定义一路做到上线：角色与交互设计、系统架构、前后端开发、部署运维，都是一个人完成。  
-日常用 Claude 和 Antigravity 协作开发。所有架构和判断由我负责，改完先测试验证再上线。
+我把一个想法从产品定义一路做到上线：角色与交互设计、系统架构、前后端开发、安全加固与部署运维，都是一个人完成。
 
-## Reso — 给想被记住的人
+---
 
-→ [reso.love](https://reso.love) · [reso-showcase](https://github.com/delanri/reso-showcase)
+### 🚀 主要作品
 
-面向海外用户的 AI 伴侣，一个人不到一个月从零上线。目前二测开放中，邀请码：HEARTBEAT。
+- **[Reso (Resonance)](https://reso.love) — 给想被记住的人**  
+  面向海外市场的 AI 伴侣产品（BYOK 模式，不到一个月从零上线，二测开放中，邀请码 `HEARTBEAT`）。
+  - **透明记忆系统**：角色记住的事对用户完全可见、可改、可删；新事实先作为候选确认，向量查重后合并，并支持每日日记与主题摘要。
+  - **手写 MCP Server**：未用官方 SDK，照协议实现无状态 Streamable HTTP + JSON-RPC（`search_memory` / `list_core_memories` / `get_portrait`），可在 Cursor / Claude Code 接入；独立 Bearer Token 仅存 SHA-256 哈希，配套 IP / 单 Token / 每日额度三层限流并拒收批量请求。
+  - **多供应商 LLM 网关 & 评测**：统一 OpenAI / Anthropic / Google / DeepSeek 流式、思维链与多模态格式差异，开启 Claude Prompt Caching 降本；自建记忆回归评测（埋 20 个细节答对 19 个），每次调用留档可回放。
+  - **安全与商业化**：自查修复 IDOR / SSRF 等 8 处安全问题，API Key 以 AES-256-GCM 加密落库；独立隔离后台（仅本机端口 + TOTP 两步验证）；接入 Patreon OAuth 与 Webhook 订阅同步。
 
-人想被记住，是因为想被看见。可大多数 AI 伴侣的记忆藏在后台：记了什么、记错了什么，用户都不知道。Reso 把记忆摊开：
+- **Auren — 长期生产级 AI Agent 全栈系统**（2026.05 – 至今）  
+  我自己每天都在用的个人 AI 系统，通过 Codemagic CI/CD 持续交付至 iOS TestFlight。
+  - **19 路并行上下文管线** + 多模型三级路由；Apple Watch 健康体征接入（本地初筛 + 门控模型按需注入）。
+  - **分层长期记忆与治理**：SQLite 聊天库 + Qdrant / `bge-m3` 向量检索（基于实测相似度分布标定阈值）+ 自动过期短期事实 + 人工审核核心记忆；中央任务调度器支持互斥锁队列、原子备份与失败熔断。
 
-- **记忆可以被看见**：角色记得你的每一件事都写在一页上，用平常的话写，能改、能删。
-- **记之前他会先问**：角色学到新的事，会先问你要不要留；你换了说法，新旧两句合成一条，等你确认。
-- **每天写你们的日记**：每天夜里，角色用自己的话把这一天写下来。
-- **记忆召回是否准确，有数据支撑**：自建记忆回归评测，假用户埋 20 个细节，答对 19 个；每一次模型调用都录下来，答错了能回放到出错的那一步。
-- **开放给外部工具的 MCP Server**：无状态 Streamable HTTP + JSON-RPC 手写实现，Cursor / Claude Code 可直接接入查询记忆，带独立可吊销哈希 Token 与三层限流。
+- **[Mira — 雨夜咖啡馆](https://github.com/delanri/mira-scene)**（72 小时完成）  
+  移动端实时多模态角色互动场景（非聊天列表）。支持语音 / 文字随时打断（`requestId` + `AbortController`）、结构化情绪与动作控制、本地 ComfyUI / 智谱 CogView 异步实时生图、`/debug` 观测页与 **58 个自动化测试**（提供免 API Key 演示模式与 Docker 一键启动）。
 
-## 其他作品
+- **更多创意与前端实验**  
+  - **[回忆杂货铺](https://delanri.github.io/birthday-game/)**：零动画库纯 CSS 实现的像素风叙事翻牌小游戏（五阶段色彩叙事 + 二周目逃跑捣蛋卡牌）。
+  - **Yggdrasil / Kinetic PV**：Three.js + GSAP 3D 交互个人主页，以及纯代码渲染 SVG 手写文字 PV 与自研分镜打点编辑器（持续打磨中）。
 
-- **Auren** — 我自己每天在用的 AI 陪伴系统，从 2026 年 5 月用到现在。16 路并行组装上下文，五层记忆，检索阈值按实测相似度分布标定；接入 Apple Watch 健康数据，由门控模型判断什么时候该提起。已通过 iOS TestFlight 装到手机上日常使用。→  [auren-showcase](https://github.com/delanri/auren-showcase)
-- **Mira** — 雨夜咖啡馆里的实时互动角色：语音对话可打断，表情、动作、场景随对话变化，按台词实时生成照片。72 小时完成，含 58 个自动化测试。→ [mira-scene](https://github.com/delanri/mira-scene)
+---
 
-## 技术栈
+### 🛠 技术栈
 
-- 前端：Vue 3 · Capacitor (iOS)
-- 后端：Node.js / Express · Python / Flask
-- 数据：PostgreSQL · SQLite · Qdrant
-- AI：RAG · 多模型编排 · MCP
-- 部署：Docker · Nginx · Codemagic
+- **前端**：Vue 3 · Pinia · TypeScript · Vite · Canvas / SVG / Three.js · Capacitor 8 (iOS)
+- **后端**：Node.js / Express · Python / Flask · REST API · SSE · MCP Server (Streamable HTTP)
+- **数据与 AI**：PostgreSQL · SQLite · Qdrant · RAG (Jina v3 / bge-m3) · 多模型网关 & Prompt Caching · ComfyUI
+- **安全与运维**：Linux · Docker Compose · Nginx · PM2 · Cloudflare · Codemagic CI/CD · AES-256-GCM · OAuth / Webhook
 
-## 联系
+---
 
-📮 delanri1107@gmail.com · 只接受远程，偏好文字沟通
+📬 **Contact**：`delanri1107@gmail.com`（仅限远程，偏好文字沟通）
