@@ -1,4 +1,4 @@
-### Hi, I'm Delanri
+# Hi, I'm Delanri
 
 独立开发者 · AI 产品工程师 · 远程工作  
 *Indie developer building AI companion & agent products · Remote only.*
