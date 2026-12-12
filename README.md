@@ -26,7 +26,6 @@
 
 - **更多创意与前端实验**  
   - **[回忆杂货铺](https://delanri.github.io/birthday-game/)**：零动画库纯 CSS 实现的像素风叙事翻牌小游戏（五阶段色彩叙事 + 二周目逃跑捣蛋卡牌）。
-  - **Yggdrasil / Kinetic PV**：Three.js + GSAP 3D 交互个人主页，以及纯代码渲染 SVG 手写文字 PV 与自研分镜打点编辑器（持续打磨中）。
 
 ---
 
