@@ -16,6 +16,12 @@
   - **多供应商 LLM 网关 & 评测**：统一 OpenAI / Anthropic / Google / DeepSeek 流式、思维链与多模态格式差异，开启 Claude Prompt Caching 降本；自建记忆回归评测（埋 20 个细节答对 19 个），每次调用留档可回放。
   - **安全与商业化**：自查修复 IDOR / SSRF 等 8 处安全问题，API Key 以 AES-256-GCM 加密落库；独立隔离后台（仅本机端口 + TOTP 两步验证）；接入 Patreon OAuth 与 Webhook 订阅同步。
 
+- **本地多 Agent 协作工作台**（2026.12 – 至今，持续迭代中）  
+  面向个人开发者的多模型工程编排桌面端（Electron + Vue 3 + Node.js + SQLite，**65 项后端自动化测试全绿**）。
+  - **沙盒隔离与协作状态机**：在仓库外创建独立 `git worktree` 隔离改动；确定性状态机管理任务写锁、进程树安全中止与服务重启恢复；采用**主模型实现 + 另一家模型只读独立复核**分工，绑定 `baseCommit` 与 Patch SHA-256 校验安全写回主工作区。
+  - **可观测与安全边界**：零模型消耗实时采集本机多 CLI 真实额度；工具调用步骤流式可见并自动脱敏敏感路径；独立本地端口强 CSP 隔离预览服务（禁连工作台 API、防符号链接越界）；一键压缩上下文且完整保留 SQLite 原始记录。
+  - **按需自主检索闭环**：自动召回 → 限次按需查原文 / 查动态 → 无命中显式询问的三级检索机制，控制上下文体积并减少幻觉。
+
 - **Auren — 长期生产级 AI Agent 全栈系统**（2026.05 – 至今）  
   我自己每天都在用的个人 AI 系统，通过 Codemagic CI/CD 持续交付至 iOS TestFlight。
   - **19 路并行上下文管线** + 多模型三级路由；Apple Watch 健康体征接入（本地初筛 + 门控模型按需注入）。
@@ -31,10 +37,11 @@
 
 ### 🛠 技术栈
 
-- **前端**：Vue 3 · Pinia · TypeScript · Vite · Canvas / SVG / Three.js · Capacitor 8 (iOS)
-- **后端**：Node.js / Express · Python / Flask · REST API · SSE · MCP Server (Streamable HTTP)
-- **数据与 AI**：PostgreSQL · SQLite · Qdrant · RAG (Jina v3 / bge-m3) · 多模型网关 & Prompt Caching · ComfyUI
-- **安全与运维**：Linux · Docker Compose · Nginx · PM2 · Cloudflare · Codemagic CI/CD · AES-256-GCM · OAuth / Webhook
+- **前端**：Vue 3 · Pinia · TypeScript · Vite · Electron · Canvas / SVG / Three.js · Capacitor 8 (iOS)
+- **后端**：Node.js / Express · Python / FastAPI · Flask · REST API · SSE · MCP Server (Streamable HTTP)
+- **数据与 AI**：PostgreSQL · SQLite · Qdrant · RAG (Jina v3 / bge-m3) · 多模型网关 & Prompt Caching · 多 Agent 编排 · ComfyUI
+- **安全与运维**：Linux · Docker Compose · Nginx · Caddy · PM2 · Cloudflare · Codemagic CI/CD · AES-256-GCM · OAuth / Webhook
+- **AI 协作**：Claude · Antigravity · Codex（主模型实现 + 跨模型只读交叉审查）
 
 ---
 
