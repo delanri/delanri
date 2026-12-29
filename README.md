@@ -20,18 +20,18 @@
   面向个人开发者的多模型工程编排桌面端（Electron + Vue 3 + Node.js + SQLite，**65 项后端自动化测试全绿**）。
   - **沙盒隔离与协作状态机**：在仓库外创建独立 `git worktree` 隔离改动；确定性状态机管理任务写锁、进程树安全中止与服务重启恢复；采用**主模型实现 + 另一家模型只读独立复核**分工，绑定 `baseCommit` 与 Patch SHA-256 校验安全写回主工作区。
   - **可观测与安全边界**：零模型消耗实时采集本机多 CLI 真实额度；工具调用步骤流式可见并自动脱敏敏感路径；独立本地端口强 CSP 隔离预览服务（禁连工作台 API、防符号链接越界）；一键压缩上下文且完整保留 SQLite 原始记录。
-  - **按需自主检索闭环**：自动召回 → 限次按需查原文 / 查动态 → 无命中显式询问的三级检索机制，控制上下文体积并减少幻觉。
+  - **按需检索与 MCP 治理**：自动召回 → 限次按需查原文 / 查动态 → 无命中显式询问的三级检索闭环；双端统一接入隔离态 MCP 并按场景隔离权限，以进程级透明代理打通外部生态。
 
 - **Auren — 长期生产级 AI Agent 全栈系统**（2026.05 – 至今）  
-  我自己每天都在用的个人 AI 系统，通过 Codemagic CI/CD 持续交付至 iOS TestFlight。
-  - **19 路并行上下文管线** + 多模型三级路由；Apple Watch 健康体征接入（本地初筛 + 门控模型按需注入）。
-  - **分层长期记忆与治理**：SQLite 聊天库 + Qdrant / `bge-m3` 向量检索（基于实测相似度分布标定阈值）+ 自动过期短期事实 + 人工审核核心记忆；中央任务调度器支持互斥锁队列、原子备份与失败熔断。
+  我自己每天都在用的个人 AI 系统，通过 Codemagic CI/CD 持续交付至 iOS TestFlight，并打通原生 APNs 主动推送（17 模块后端，**69 项自动化测试全绿**）。
+  - **19 通道并行上下文管线** + 多模型分级路由；接入 Apple Watch 健康体征（关键词初筛 + 门控模型按需注入）；每轮落盘 Prompt 快照与通道健康度诊断，实测拦截中转站隐性注入与异常。
+  - **五层长期记忆与四路混合召回**：SQLite + Qdrant / `bge-m3` 检索 + `bge-reranker-v2-m3` Cross-Encoder 重排，配套 04:15 夜间自动复核、实测分布标定的核心记忆审核与中央任务调度器（互斥锁队列、原子备份与失败熔断）。
 
 - **[Mira — 雨夜咖啡馆](https://github.com/delanri/mira-scene)**（72 小时完成）  
   移动端实时多模态角色互动场景（非聊天列表）。支持语音 / 文字随时打断（`requestId` + `AbortController`）、结构化情绪与动作控制、本地 ComfyUI / 智谱 CogView 异步实时生图、`/debug` 观测页与 **58 个自动化测试**（提供免 API Key 演示模式与 Docker 一键启动）。
 
-- **更多创意与前端实验**  
-  - **[回忆杂货铺](https://delanri.github.io/birthday-game/)**：零动画库纯 CSS 实现的像素风叙事翻牌小游戏（五阶段色彩叙事 + 二周目逃跑捣蛋卡牌）。
+- **创意交互与小游戏**  
+  - **回忆杂货铺**（[在线试玩](https://delanri.github.io/birthday-game/) · [设计展示页](https://delanri.github.io/birthday-game/showcase.html) · [源码](https://github.com/delanri/birthday-game)）：一周独立从概念做到上线的像素风叙事翻牌小游戏（Vue 3 + 纯 CSS 零动画库），包含四幕情感弧线、五阶段色彩叙事与二周目卡牌逃跑捣蛋系统。
 
 ---
 
@@ -39,7 +39,7 @@
 
 - **前端**：Vue 3 · Pinia · TypeScript · Vite · Electron · Canvas / SVG / Three.js · Capacitor 8 (iOS)
 - **后端**：Node.js / Express · Python / FastAPI · Flask · REST API · SSE · MCP Server (Streamable HTTP)
-- **数据与 AI**：PostgreSQL · SQLite · Qdrant · RAG (Jina v3 / bge-m3) · 多模型网关 & Prompt Caching · 多 Agent 编排 · ComfyUI
+- **数据与 AI**：PostgreSQL · SQLite · Qdrant · RAG (Jina v3 / bge-m3 / bge-reranker-v2-m3) · 多模型网关 & Prompt Caching · 多 Agent 编排 · ComfyUI
 - **安全与运维**：Linux · Docker Compose · Nginx · Caddy · PM2 · Cloudflare · Codemagic CI/CD · AES-256-GCM · OAuth / Webhook
 - **AI 协作**：Claude · Antigravity · Codex（主模型实现 + 跨模型只读交叉审查）
 
