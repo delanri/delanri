@@ -31,6 +31,7 @@
   移动端实时多模态角色互动场景（非聊天列表）。支持语音 / 文字随时打断（`requestId` + `AbortController`）、结构化情绪与动作控制、本地 ComfyUI / 智谱 CogView 异步实时生图、`/debug` 观测页与 **58 个自动化测试**（提供免 API Key 演示模式与 Docker 一键启动）。
 
 - **创意交互与小游戏**  
+  - **NO. [   ] ARCADE**（[在线试玩](https://delanri.github.io/pixel-room/) · [源码](https://github.com/delanri/pixel-room)）：约 3 小时完成的像素叙事街机小游戏（Vue 3 + TypeScript + Canvas + Web Audio 零素材库）。把动态难度做成在旁边观战的 NPC，打得吃力时会暗中放水，打太顺了会贴便签捣乱；还做了角色跨出画布摘取系统成就的演出和 4 条结局分支。
   - **回忆杂货铺**（[在线试玩](https://delanri.github.io/birthday-game/) · [设计展示页](https://delanri.github.io/birthday-game/showcase.html) · [源码](https://github.com/delanri/birthday-game)）：一周独立从概念做到上线的像素风叙事翻牌小游戏（Vue 3 + 纯 CSS 零动画库），包含四幕情感弧线、五阶段色彩叙事与二周目卡牌逃跑捣蛋系统。
 
 ---
